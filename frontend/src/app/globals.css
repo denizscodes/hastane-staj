@@ -1,0 +1,1127 @@
+/* Premium Hospital Navigation System CSS */
+
+:root {
+  --background: #0b1329;
+  --foreground: #f8fafc;
+  --card-bg: rgba(30, 41, 59, 0.7);
+  --card-border: rgba(148, 163, 184, 0.15);
+  --primary: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --primary-glow: rgba(56, 189, 248, 0.4);
+  --accent: #14b8a6;
+  --accent-glow: rgba(20, 184, 166, 0.4);
+  --secondary: #94a3b8;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --muted: #64748b;
+  --border-radius: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+.light-theme {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(15, 23, 42, 0.08);
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --primary-glow: rgba(2, 132, 199, 0.25);
+  --accent: #0d9488;
+  --accent-glow: rgba(13, 148, 136, 0.25);
+  --secondary: #475569;
+  --muted: #94a3b8;
+  --glass-bg: rgba(241, 245, 249, 0.7);
+  --glass-border: rgba(15, 23, 42, 0.06);
+}
+
+.light-theme body {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(20, 184, 166, 0.04) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(2, 132, 199, 0.04) 0px, transparent 50%) !important;
+}
+
+.light-theme .title-container h1 {
+  background: linear-gradient(to right, var(--foreground), var(--primary)) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.light-theme .form-control {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+}
+
+.light-theme .form-control::placeholder {
+  color: #94a3b8;
+}
+
+.light-theme .suggestions-box,
+.light-theme .floating-nav-panel .suggestions-box {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.light-theme .suggestion-item {
+  color: #334155 !important;
+  border-bottom-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+.light-theme .suggestion-item:hover {
+  background: #f1f5f9 !important;
+  color: var(--primary) !important;
+}
+
+.light-theme .map-canvas-container {
+  background: radial-gradient(circle at 50% 50%, #f1f5f9 0%, #cbd5e1 100%) !important;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(15, 23, 42, 0.06) !important;
+}
+
+.light-theme .floating-nav-panel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.light-theme .floating-action-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(13, 148, 136, 0.4) !important;
+}
+
+.light-theme .hospital-model.isometric-mode .floor-layer {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border-color: rgba(2, 132, 199, 0.25) !important;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.06) !important;
+  color: var(--secondary) !important;
+}
+
+.light-theme .hospital-model.isometric-mode .floor-layer::after {
+  background: rgba(226, 232, 240, 0.95) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .hospital-model.isometric-mode .floor-layer::before {
+  background: rgba(203, 213, 225, 0.9) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.4) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .empty-room {
+  background: rgba(241, 245, 249, 0.6) !important;
+  color: var(--muted) !important;
+}
+
+.light-theme .floor-layer:hover:has(.room-compartment),
+.light-theme .floor-layer:hover:has(.floor-compartments) {
+  background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.light-theme .floor-layer.active-start {
+  background: linear-gradient(135deg, #0d9488, #14b8a6) !important;
+  border-color: #0d9488 !important;
+  color: #fff !important;
+  box-shadow: 0 0 25px rgba(20, 184, 166, 0.8) !important;
+}
+
+.light-theme .floor-layer.active-end {
+  background: linear-gradient(135deg, #e11d48, #f43f5e) !important;
+  border-color: #e11d48 !important;
+  color: #fff !important;
+  box-shadow: 0 0 25px rgba(244, 63, 94, 0.8) !important;
+}
+
+.light-theme .floor-layer.active-path {
+  background: #0ea5e9 !important;
+  border-color: #0284c7 !important;
+  color: #fff !important;
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.6) !important;
+}
+
+.light-theme .floor-layer.active-bridge {
+  background: #f59e0b !important;
+  border-color: #d97706 !important;
+  color: #fff !important;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.6) !important;
+}
+
+.light-theme .floor-layer span {
+  color: #334155 !important;
+  opacity: 0.85 !important;
+}
+
+.light-theme .room-compartment.occupied-left {
+  background: rgba(6, 182, 212, 0.12) !important;
+  color: #0891b2 !important;
+}
+
+.light-theme .room-compartment.occupied-center {
+  background: rgba(16, 185, 129, 0.12) !important;
+  color: #059669 !important;
+}
+
+.light-theme .room-compartment.occupied-right {
+  background: rgba(236, 72, 153, 0.12) !important;
+  color: #db2777 !important;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.08) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* App Layout */
+.app-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.title-container h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(to right, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.title-container p {
+  font-size: 0.75rem;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+/* Main Grid Layout - Changed to full width flex layout */
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 0.5rem;
+  color: #fff;
+}
+
+/* Form Controls */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.5);
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* Search suggestions box */
+.suggestions-box {
+  margin-top: 0.25rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: #0f172a;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.suggestion-item {
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: var(--transition);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.suggestion-item:hover {
+  background: var(--card-border);
+  color: var(--primary);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1px solid transparent;
+  outline: none;
+  width: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #0284c7);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.btn-secondary {
+  background: rgba(51, 65, 85, 0.5);
+  color: #fff;
+  border: 1px solid var(--card-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(51, 65, 85, 0.8);
+}
+
+/* 3D Isometric Floor Map Modeling styling */
+.map-canvas-container {
+  position: relative;
+  width: 100%;
+  height: 650px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #131e3d 0%, #080d1f 100%);
+  border: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.6);
+}
+
+.map-control-overlay {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 20;
+}
+
+.map-btn {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--card-border);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: var(--transition);
+}
+
+.map-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* 3D Container viewport */
+.scene-3d {
+  width: 100%;
+  height: 100%;
+  perspective: 1500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hospital-model {
+  position: relative;
+  width: 600px;
+  height: 450px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease-out;
+}
+
+/* Floor levels stack */
+.blocks-wrapper {
+  transform-style: preserve-3d;
+  transition: var(--transition);
+}
+
+.hospital-model.isometric-mode .blocks-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, 130px);
+  grid-template-rows: repeat(2, 100px);
+  gap: 80px 100px; /* row-gap (Y-depth) col-gap (X-width) */
+  justify-content: center;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.hospital-model.flat-mode .blocks-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+  height: auto;
+}
+
+/* A, B, C, D Column Tower representation */
+.block-tower {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  transition: var(--transition);
+}
+
+/* 3D View Specific Tower Height & Layout */
+.hospital-model.isometric-mode .block-tower {
+  width: 110px;
+  height: 440px;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+/* 2D View Specific Layout */
+.hospital-model.flat-mode .block-tower {
+  height: auto;
+  gap: 4px;
+}
+
+.block-tower-header {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-weight: 800;
+  color: var(--primary);
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px var(--primary-glow);
+  transform: translateZ(20px);
+}
+
+.hospital-model.isometric-mode .block-tower-header {
+  transform: translateZ(420px); /* Keep label floating at the top of the tower */
+  top: 0;
+}
+
+/* 3D Corner Structural Pillars */
+.tower-pillar {
+  position: absolute;
+  width: 3px;
+  height: 400px; /* span entire vertical tower */
+  background: linear-gradient(to top, rgba(56, 189, 248, 0.05), rgba(56, 189, 248, 0.4) 70%, rgba(20, 184, 166, 0.6));
+  border-left: 0.5px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 5px rgba(56, 189, 248, 0.15);
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.pillar-fl { left: 0; bottom: 10px; transform: rotateX(-90deg); transform-origin: bottom; }
+.pillar-fr { right: 0; bottom: 10px; transform: rotateX(-90deg); transform-origin: bottom; }
+.pillar-bl { left: 0; bottom: 10px; transform: translateY(-30px) rotateX(-90deg); transform-origin: bottom; }
+.pillar-br { right: 0; bottom: 10px; transform: translateY(-30px) rotateX(-90deg); transform-origin: bottom; }
+
+/* 3D Glass Shells representing walls */
+.tower-glass-shell {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  width: 100%;
+  height: 395px;
+  background: linear-gradient(to top, rgba(56, 189, 248, 0.01), rgba(56, 189, 248, 0.03));
+  border: 1px dashed rgba(56, 189, 248, 0.08);
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
+  transform: rotateX(-90deg);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+.tower-glass-shell-side {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  width: 30px; /* depth */
+  height: 395px;
+  background: linear-gradient(to top, rgba(56, 189, 248, 0.01), rgba(56, 189, 248, 0.02));
+  border-right: 1px dashed rgba(56, 189, 248, 0.08);
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
+  transform: rotateY(90deg) rotateX(-90deg);
+  transform-origin: right bottom;
+  pointer-events: none;
+}
+
+/* Individual Floor Layer */
+.floor-layer {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  background: rgba(14, 116, 144, 0.1);
+  border: 1px solid rgba(14, 116, 144, 0.2);
+  border-radius: 4px;
+}
+
+/* 3D-specific styling and translation */
+.hospital-model.isometric-mode .floor-layer {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  height: 18px;
+  transform: translateZ(calc(var(--floor-index) * 23px));
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+/* 3D Extruded Slab - Front Face */
+.hospital-model.isometric-mode .floor-layer::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: 6px;
+  background: rgba(30, 41, 59, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  transform: rotateX(-90deg);
+  transform-origin: top;
+  transition: var(--transition);
+}
+
+/* 3D Extruded Slab - Right Side Face */
+.hospital-model.isometric-mode .floor-layer::before {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 0;
+  width: 30px; /* depth matching translateY of back pillars */
+  height: 100%;
+  background: rgba(15, 23, 42, 0.85);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  transform: rotateY(90deg);
+  transform-origin: left;
+  transition: var(--transition);
+}
+
+/* 2D-specific styling */
+.hospital-model.flat-mode .floor-layer {
+  position: relative;
+  height: 24px;
+  margin-bottom: 2px;
+}
+
+.floor-layer:hover {
+  background: rgba(56, 189, 248, 0.35);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.hospital-model.isometric-mode .floor-layer:hover {
+  transform: translateZ(calc(var(--floor-index) * 23px)) scale(1.05);
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+/* Floor highlighting states for route */
+.floor-layer.active-start {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.8), rgba(13, 148, 136, 0.8)) !important;
+  border-color: var(--accent) !important;
+  color: #fff !important;
+  box-shadow: 0 0 20px var(--accent-glow) !important;
+  animation: pulse-active 1.5s infinite alternate;
+}
+
+.floor-layer.active-end {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.8), rgba(225, 29, 72, 0.8)) !important;
+  border-color: var(--danger) !important;
+  color: #fff !important;
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.6) !important;
+  animation: pulse-active 1.5s infinite alternate;
+}
+
+.floor-layer.active-path {
+  background: rgba(56, 189, 248, 0.7) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+  box-shadow: 0 0 12px var(--primary-glow) !important;
+}
+
+.floor-layer.active-bridge {
+  background: rgba(251, 191, 36, 0.65) !important;
+  border-color: var(--warning) !important;
+  color: #fff !important;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.4) !important;
+}
+
+.floor-layer.active-current-step {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.95), rgba(245, 158, 11, 0.95)) !important;
+  border-color: #fbbf24 !important;
+  color: #0f172a !important;
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.9) !important;
+  animation: pulse-current-step 1.2s infinite alternate;
+  z-index: 25 !important;
+}
+
+@keyframes pulse-current-step {
+  from {
+    filter: brightness(1);
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+  }
+  to {
+    filter: brightness(1.3);
+    box-shadow: 0 0 30px rgba(251, 191, 36, 1);
+  }
+}
+
+/* 3D Slab Face Coloring when active */
+.hospital-model.isometric-mode .floor-layer.active-current-step {
+  transform: translateZ(calc(var(--floor-index) * 23px)) scale(1.08) !important;
+}
+
+.hospital-model.isometric-mode .floor-layer.active-start::after { background: #0d9488 !important; }
+.hospital-model.isometric-mode .floor-layer.active-end::after { background: #be123c !important; }
+.hospital-model.isometric-mode .floor-layer.active-path::after { background: #0284c7 !important; }
+.hospital-model.isometric-mode .floor-layer.active-bridge::after { background: #d97706 !important; }
+.hospital-model.isometric-mode .floor-layer.active-current-step::after { background: #d97706 !important; }
+
+.hospital-model.isometric-mode .floor-layer.active-start::before { background: #0f766e !important; }
+.hospital-model.isometric-mode .floor-layer.active-end::before { background: #9f1239 !important; }
+.hospital-model.isometric-mode .floor-layer.active-path::before { background: #0369a1 !important; }
+.hospital-model.isometric-mode .floor-layer.active-bridge::before { background: #b45309 !important; }
+.hospital-model.isometric-mode .floor-layer.active-current-step::before { background: #b45309 !important; }
+
+
+/* Step list */
+.steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.step-card {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  align-items: center;
+}
+
+.step-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+
+.step-card.elevator .step-icon { background: rgba(56, 189, 248, 0.2); color: var(--primary); }
+.step-card.bridge .step-icon { background: rgba(251, 191, 36, 0.2); color: var(--warning); }
+.step-card.arrival .step-icon { background: rgba(52, 211, 153, 0.2); color: var(--success); }
+
+/* QR Simulator List */
+.qr-sim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.qr-sim-btn {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: left;
+}
+
+.qr-sim-btn:hover {
+  border-color: var(--accent);
+  background: rgba(20, 184, 166, 0.1);
+  transform: translateY(-1px);
+}
+
+.qr-sim-btn.active {
+  background: rgba(20, 184, 166, 0.25);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.qr-sim-title {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+
+.qr-sim-loc {
+  font-size: 0.7rem;
+  color: var(--secondary);
+}
+
+/* Animations */
+@keyframes pulse-active {
+  from {
+    filter: brightness(1);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+  }
+  to {
+    filter: brightness(1.25);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.8);
+  }
+}
+
+@keyframes arrowPulse {
+  from { opacity: 0.55; }
+  to   { opacity: 1; }
+}
+
+@keyframes dashFlow {
+  from { stroke-dashoffset: 32; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Two columns directory preview under map */
+.directory-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+/* Floor Plan Schematic Inspector styles */
+.floor-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .floor-plan-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.floor-plan-block {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.floor-plan-block-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 0.25rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.floor-plan-zones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.floor-plan-zone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.75rem;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  transition: var(--transition);
+}
+
+.floor-plan-zone-label {
+  font-weight: 700;
+  color: var(--secondary);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.floor-plan-zone-value {
+  color: #fff;
+  font-weight: 600;
+}
+
+.floor-plan-zone-empty {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.75rem;
+}
+
+/* Corridor zone states corresponding to navigation */
+.floor-plan-zone.zone-start {
+  border-color: var(--accent);
+  background: rgba(20, 184, 166, 0.15);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+.floor-plan-zone.zone-start .floor-plan-zone-label {
+  color: var(--accent);
+}
+
+.floor-plan-zone.zone-end {
+  border-color: var(--danger);
+  background: rgba(244, 63, 94, 0.15);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.3);
+}
+.floor-plan-zone.zone-end .floor-plan-zone-label {
+  color: var(--danger);
+}
+
+.floor-plan-zone.zone-path {
+  border-color: var(--primary);
+  background: rgba(56, 189, 248, 0.15);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+.floor-plan-zone.zone-path .floor-plan-zone-label {
+  color: var(--primary);
+}
+
+.floor-plan-zone.zone-bridge {
+  border-color: var(--warning);
+  background: rgba(251, 191, 36, 0.15);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+}
+.floor-plan-zone.zone-bridge .floor-plan-zone-label {
+  color: var(--warning);
+}
+
+/* 3D Corridor LED Glow Indicators */
+.corridor-led {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  animation: led-pulse 2s infinite ease-in-out;
+}
+
+.led-left {
+  background-color: #06b6d4; /* Cyan - Sol Koridor */
+  box-shadow: 0 0 5px #06b6d4, 0 0 10px #06b6d4;
+}
+
+.led-right {
+  background-color: #ec4899; /* Pink/Magenta - Sağ Koridor */
+  box-shadow: 0 0 5px #ec4899, 0 0 10px #ec4899;
+}
+
+.led-center {
+  background-color: #10b981; /* Emerald Green - Merkez Hol / Tüm Kat */
+  box-shadow: 0 0 5px #10b981, 0 0 10px #10b981;
+}
+
+@keyframes led-pulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* 3D Model Room Compartments & Floor Divisions */
+.floor-compartments {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.room-compartment {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  transition: var(--transition);
+  font-size: 0.45rem;
+  font-weight: 700;
+  position: relative;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.room-compartment:last-child {
+  border-right: none;
+}
+
+/* Empty rooms styled with subtle glass overlay and hover highlights */
+.empty-room {
+  background: rgba(15, 23, 42, 0.35);
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.empty-room:hover {
+  background: rgba(56, 189, 248, 0.15);
+  color: #fff;
+  opacity: 0.95;
+}
+
+/* Highlight states for occupied rooms with elegant neon glowing colors */
+/* Left Compartment: Sol Koridor (Cyan) */
+.room-compartment.occupied-left {
+  background: rgba(6, 182, 212, 0.15);
+  color: #cffafe;
+  border-bottom: 2px solid #06b6d4;
+  box-shadow: inset 0 -3px 8px rgba(6, 182, 212, 0.2);
+}
+
+.room-compartment.occupied-left:hover {
+  background: rgba(6, 182, 212, 0.35);
+  box-shadow: inset 0 -3px 12px rgba(6, 182, 212, 0.45), 0 0 10px rgba(6, 182, 212, 0.3);
+  color: #fff;
+}
+
+/* Center Compartment: Merkez Hol / Tüm Kat (Green) */
+.room-compartment.occupied-center {
+  background: rgba(16, 185, 129, 0.15);
+  color: #d1fae5;
+  border-bottom: 2px solid #10b981;
+  box-shadow: inset 0 -3px 8px rgba(16, 185, 129, 0.2);
+}
+
+.room-compartment.occupied-center:hover {
+  background: rgba(16, 185, 129, 0.35);
+  box-shadow: inset 0 -3px 12px rgba(16, 185, 129, 0.45), 0 0 10px rgba(16, 185, 129, 0.3);
+  color: #fff;
+}
+
+/* Right Compartment: Sağ Koridor (Pink/Magenta) */
+.room-compartment.occupied-right {
+  background: rgba(236, 72, 153, 0.15);
+  color: #fce7f3;
+  border-bottom: 2px solid #ec4899;
+  box-shadow: inset 0 -3px 8px rgba(236, 72, 153, 0.2);
+}
+
+.room-compartment.occupied-right:hover {
+  background: rgba(236, 72, 153, 0.35);
+  box-shadow: inset 0 -3px 12px rgba(236, 72, 153, 0.45), 0 0 10px rgba(236, 72, 153, 0.3);
+  color: #fff;
+}
+
+/* Ensure the parent floor-layer doesn't override backgrounds when hovered if it contains room compartments */
+.floor-layer:hover:has(.room-compartment),
+.floor-layer:hover:has(.floor-compartments) {
+  background: rgba(15, 23, 42, 0.7) !important;
+}
+
+/* Drag cursor styles for 3D map */
+.scene-3d {
+  cursor: grab;
+}
+
+.scene-3d.is-dragging,
+.scene-3d.is-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+/* Floating Navigation Panel on Map */
+.floating-nav-panel {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: 380px;
+  max-height: calc(100% - 2rem);
+  z-index: 30;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius);
+  padding: 1.25rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+/* Absolute overlay suggestions for floating inputs */
+.floating-nav-panel .suggestions-box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-top: 0.25rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: #0f172a;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 50;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* Floating Interactive Floor Action Card */
+.floating-action-card {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  width: 380px;
+  max-height: calc(100% - 2rem);
+  z-index: 30;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .floating-nav-panel,
+  .floating-action-card {
+    position: relative;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    max-height: none;
+    margin-top: 1rem;
+    margin-bottom: 0;
+  }
+}
