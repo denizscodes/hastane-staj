@@ -237,3 +237,33 @@ def get_stats():
         total_searches=stats.get("total_searches", 0),
         most_searched=most_searched_items
     )
+
+@app.post("/api/directory", response_model=Location)
+def add_or_update_location(loc: Location):
+    try:
+        saved_loc = Database.add_or_update_location(loc.model_dump())
+        return Location(**saved_loc)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Birim kaydedilemedi: {str(e)}")
+
+@app.delete("/api/directory/{location_id}")
+def delete_location(location_id: str):
+    success = Database.delete_location(location_id)
+    if not success:
+        raise HTTPException(status_code=404, detail="Birim bulunamadı veya silinemedi")
+    return {"status": "success", "message": f"{location_id} silindi"}
+
+@app.post("/api/qr_codes", response_model=QRNode)
+def add_or_update_qr_code(qr: QRNode):
+    try:
+        saved_qr = Database.add_or_update_qr_code(qr.model_dump())
+        return QRNode(**saved_qr)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"QR kod kaydedilemedi: {str(e)}")
+
+@app.delete("/api/qr_codes/{qr_id}")
+def delete_qr_code(qr_id: str):
+    success = Database.delete_qr_code(qr_id)
+    if not success:
+        raise HTTPException(status_code=404, detail="QR kod bulunamadı veya silinemedi")
+    return {"status": "success", "message": f"{qr_id} silindi"}

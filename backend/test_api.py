@@ -69,8 +69,75 @@ def test_hospital_navigation_api():
     print(f"-> Başarılı: İstatistik kaydı doğrulandı. Toplam Arama: {stats['total_searches']}.")
     
     print("\n" + "="*60)
+    print("Mevcut API Entegrasyon Testleri Başarıyla Geçti")
+    print("="*60 + "\n")
+
+def test_crud_operations():
+    print("\n[TEST-5] Mock DB CRUD İşlemleri Test Ediliyor...")
+    
+    # 1. Add Location
+    new_loc = {
+        "id": "test-goz-pol",
+        "name": "Test Göz Polikliniği",
+        "block": "A",
+        "floor": 2,
+        "details": "Giriş kat, sol koridor",
+        "room": "Oda 205",
+        "corridor": "Sol Koridor"
+    }
+    response = client.post("/api/directory", json=new_loc)
+    assert response.status_code == 200, f"Birim ekleme başarısız: {response.text}"
+    saved = response.json()
+    assert saved["id"] == "test-goz-pol"
+    assert saved["name"] == "Test Göz Polikliniği"
+    assert saved["room"] == "Oda 205"
+    assert saved["corridor"] == "Sol Koridor"
+    
+    # Verify searchable in directory
+    response = client.get("/api/directory?q=Göz")
+    assert response.status_code == 200
+    assert any(item["id"] == "test-goz-pol" for item in response.json())
+    
+    # 2. Add QR Code
+    new_qr = {
+        "id": "qr-test-goz",
+        "name": "Test Göz Polikliniği QR",
+        "block": "A",
+        "floor": 2
+    }
+    response = client.post("/api/qr_codes", json=new_qr)
+    assert response.status_code == 200, f"QR ekleme başarısız: {response.text}"
+    saved_qr = response.json()
+    assert saved_qr["id"] == "qr-test-goz"
+    
+    # Verify qr listing
+    response = client.get("/api/qr_codes")
+    assert response.status_code == 200
+    assert any(item["id"] == "qr-test-goz" for item in response.json())
+    
+    # 3. Delete Location
+    response = client.delete("/api/directory/test-goz-pol")
+    assert response.status_code == 200, f"Birim silme başarısız: {response.text}"
+    
+    # Verify not searchable
+    response = client.get("/api/directory?q=Göz")
+    assert response.status_code == 200
+    assert not any(item["id"] == "test-goz-pol" for item in response.json())
+    
+    # 4. Delete QR Code
+    response = client.delete("/api/qr_codes/qr-test-goz")
+    assert response.status_code == 200, f"QR silme başarısız: {response.text}"
+    
+    # Verify not listed
+    response = client.get("/api/qr_codes")
+    assert response.status_code == 200
+    assert not any(item["id"] == "qr-test-goz" for item in response.json())
+    
+    print("-> Başarılı: Tüm CRUD işlemleri doğrulandı ve temizlendi.")
+    print("\n" + "="*60)
     print("TÜM HASTANE NAVİGASYON API TESTLERİ BAŞARIYLA TAMAMLANDI! (PASSED)")
     print("="*60 + "\n")
 
 if __name__ == "__main__":
     test_hospital_navigation_api()
+    test_crud_operations()

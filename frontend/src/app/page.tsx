@@ -336,6 +336,13 @@ export default function Home() {
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
   const [showRouteSummary, setShowRouteSummary] = useState<boolean>(false);
 
+  // Admin Panel State
+  const [isAdminOpen, setIsAdminOpen] = useState<boolean>(false);
+  const [adminTab, setAdminTab] = useState<"directory" | "qrcodes">("directory");
+  const [editingLocation, setEditingLocation] = useState<Partial<LocationItem> | null>(null);
+  const [editingQR, setEditingQR] = useState<Partial<QRNode> | null>(null);
+  const [adminSearchTerm, setAdminSearchTerm] = useState<string>("");
+
   // Theme State
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
@@ -629,6 +636,98 @@ export default function Home() {
       console.warn("Backend offline, falling back to local dataset.");
       setLocations(Object.values(LOCAL_DIRECTORY));
       setQrCodes(LOCAL_QR_CODES);
+    }
+  };
+
+  // Save Location Mutation
+  const handleSaveLocation = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingLocation || !editingLocation.name || !editingLocation.block || editingLocation.floor === undefined) {
+      alert("Lütfen gerekli alanları (Ad, Blok, Kat) doldurunuz.");
+      return;
+    }
+    
+    try {
+      const res = await fetch(`${API_URL}/api/directory`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(editingLocation)
+      });
+      if (res.ok) {
+        await fetchInitData();
+        setEditingLocation(null);
+      } else {
+        const errData = await res.json();
+        alert(`Birim kaydedilemedi: ${errData.detail || 'Hata'}`);
+      }
+    } catch (err) {
+      alert("Sunucu bağlantı hatası.");
+    }
+  };
+
+  // Delete Location Mutation
+  const handleDeleteLocation = async (locId: string) => {
+    if (!confirm("Bu birimi silmek istediğinizden emin misiniz?")) return;
+    try {
+      const res = await fetch(`${API_URL}/api/directory/${locId}`, {
+        method: "DELETE"
+      });
+      if (res.ok) {
+        await fetchInitData();
+      } else {
+        const errData = await res.json();
+        alert(`Birim silinemedi: ${errData.detail || 'Hata'}`);
+      }
+    } catch (err) {
+      alert("Sunucu bağlantı hatası.");
+    }
+  };
+
+  // Save QR Code Mutation
+  const handleSaveQR = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingQR || !editingQR.id || !editingQR.name || !editingQR.block || editingQR.floor === undefined) {
+      alert("Lütfen tüm alanları doldurunuz.");
+      return;
+    }
+    if (!editingQR.id.startsWith("qr-")) {
+      alert("QR ID 'qr-' ile başlamalıdır (örneğin: qr-poliklinik-a02).");
+      return;
+    }
+
+    try {
+      const res = await fetch(`${API_URL}/api/qr_codes`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(editingQR)
+      });
+      if (res.ok) {
+        await fetchInitData();
+        setEditingQR(null);
+      } else {
+        const errData = await res.json();
+        alert(`QR kod kaydedilemedi: ${errData.detail || 'Hata'}`);
+      }
+    } catch (err) {
+      alert("Sunucu bağlantı hatası.");
+    }
+  };
+
+  // Delete QR Code Mutation
+  const handleDeleteQR = async (qrId: string) => {
+    if (!confirm("Bu QR kodunu silmek istediğinizden emin misiniz?")) return;
+    try {
+      const res = await fetch(`${API_URL}/api/qr_codes/${qrId}`, {
+        method: "DELETE"
+      });
+      if (res.ok) {
+        await fetchInitData();
+      } else {
+        const errData = await res.json();
+        alert(`QR kod silinemedi: ${errData.detail || 'Hata'}`);
+      }
+    } catch (err) {
+      alert("Sunucu bağlantı hatası.");
     }
   };
 
@@ -1102,6 +1201,13 @@ export default function Home() {
         </div>
         <div style={{ display: "flex", gap: "0.5rem" }}>
           <button 
+            className={`btn btn-secondary ${isAdminOpen ? "active" : ""}`} 
+            style={{ width: "auto", padding: "0.5rem 1rem", border: isAdminOpen ? "1px solid var(--accent)" : "" }}
+            onClick={() => setIsAdminOpen(!isAdminOpen)}
+          >
+            ⚙️ Yönetim Paneli
+          </button>
+          <button 
             className={`btn btn-secondary ${viewMode === "3d" ? "active" : ""}`} 
             style={{ width: "auto", padding: "0.5rem 1rem", border: viewMode === "3d" ? "1px solid var(--primary)" : "" }}
             onClick={() => setViewMode("3d")}
@@ -1284,6 +1390,394 @@ export default function Home() {
                       🚀 Başlat
                     </button>
                   </div>
+                </div>
+              )}
+
+              {/* Floating Admin Panel Overlay */}
+              {isAdminOpen && (
+                <div 
+                  className="floating-nav-panel admin-dialog" 
+                  style={{ 
+                    zIndex: 45, 
+                    width: "420px", 
+                    position: "absolute", 
+                    top: "1rem", 
+                    right: "1rem", 
+                    maxHeight: "calc(100% - 2rem)", 
+                    overflowY: "auto", 
+                    display: "flex", 
+                    flexDirection: "column", 
+                    gap: "0.75rem",
+                    border: "1.5px solid var(--accent)",
+                    boxShadow: "0 10px 30px rgba(0, 0, 0, 0.5)"
+                  }}
+                >
+                  {/* Header */}
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--card-border)", paddingBottom: "0.5rem" }}>
+                    <h3 className="card-title" style={{ margin: 0, border: "none", padding: 0, fontSize: "1rem", color: "var(--accent)" }}>
+                      ⚙️ Yönetim Paneli (Mock DB)
+                    </h3>
+                    <button 
+                      onClick={() => {
+                        setIsAdminOpen(false);
+                        setEditingLocation(null);
+                        setEditingQR(null);
+                      }} 
+                      style={{ background: "none", border: "none", color: "var(--secondary)", cursor: "pointer", fontSize: "1.2rem", fontWeight: 700 }}
+                    >
+                      ×
+                    </button>
+                  </div>
+
+                  {/* Tabs */}
+                  {!editingLocation && !editingQR && (
+                    <div style={{ display: "flex", background: "rgba(0,0,0,0.2)", borderRadius: "8px", padding: "0.25rem" }}>
+                      <button
+                        onClick={() => setAdminTab("directory")}
+                        style={{
+                          flex: 1,
+                          background: adminTab === "directory" ? "var(--accent)" : "none",
+                          border: "none",
+                          color: adminTab === "directory" ? "#fff" : "var(--secondary)",
+                          padding: "0.4rem",
+                          borderRadius: "6px",
+                          fontSize: "0.8rem",
+                          fontWeight: 700,
+                          cursor: "pointer",
+                          transition: "var(--transition)"
+                        }}
+                      >
+                        📂 Birimler
+                      </button>
+                      <button
+                        onClick={() => setAdminTab("qrcodes")}
+                        style={{
+                          flex: 1,
+                          background: adminTab === "qrcodes" ? "var(--accent)" : "none",
+                          border: "none",
+                          color: adminTab === "qrcodes" ? "#fff" : "var(--secondary)",
+                          padding: "0.4rem",
+                          borderRadius: "6px",
+                          fontSize: "0.8rem",
+                          fontWeight: 700,
+                          cursor: "pointer",
+                          transition: "var(--transition)"
+                        }}
+                      >
+                        📍 QR Kodları
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Edit/Add Forms */}
+                  {editingLocation && (
+                    <form onSubmit={handleSaveLocation} style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                      <h4 style={{ margin: "0 0 0.25rem 0", fontSize: "0.85rem", color: "var(--accent)" }}>
+                        {editingLocation.id ? "✏️ Birimi Düzenle" : "➕ Yeni Birim Ekle"}
+                      </h4>
+                      
+                      <div className="form-group" style={{ marginBottom: "0.25rem" }}>
+                        <label className="form-label" style={{ fontSize: "0.7rem", marginBottom: "0.15rem" }}>Birim Adı *</label>
+                        <input
+                          type="text"
+                          required
+                          className="form-control"
+                          value={editingLocation.name || ""}
+                          onChange={(e) => setEditingLocation({ ...editingLocation, name: e.target.value })}
+                          style={{ fontSize: "0.8rem", padding: "0.4rem" }}
+                        />
+                      </div>
+
+                      <div style={{ display: "flex", gap: "0.5rem" }}>
+                        <div className="form-group" style={{ flex: 1, marginBottom: "0.25rem" }}>
+                          <label className="form-label" style={{ fontSize: "0.7rem", marginBottom: "0.15rem" }}>Blok *</label>
+                          <select
+                            className="form-control"
+                            value={editingLocation.block || "A"}
+                            onChange={(e) => setEditingLocation({ ...editingLocation, block: e.target.value })}
+                            style={{ fontSize: "0.8rem", padding: "0.4rem" }}
+                          >
+                            <option value="A">A Blok</option>
+                            <option value="B">B Blok</option>
+                            <option value="C">C Blok</option>
+                            <option value="D">D Blok</option>
+                          </select>
+                        </div>
+                        <div className="form-group" style={{ flex: 1, marginBottom: "0.25rem" }}>
+                          <label className="form-label" style={{ fontSize: "0.7rem", marginBottom: "0.15rem" }}>Kat (0-16) *</label>
+                          <input
+                            type="number"
+                            required
+                            min="0"
+                            max="16"
+                            className="form-control"
+                            value={editingLocation.floor !== undefined ? editingLocation.floor : ""}
+                            onChange={(e) => setEditingLocation({ ...editingLocation, floor: parseInt(e.target.value) || 0 })}
+                            style={{ fontSize: "0.8rem", padding: "0.4rem" }}
+                          />
+                        </div>
+                      </div>
+
+                      <div style={{ display: "flex", gap: "0.5rem" }}>
+                        <div className="form-group" style={{ flex: 1, marginBottom: "0.25rem" }}>
+                          <label className="form-label" style={{ fontSize: "0.7rem", marginBottom: "0.15rem" }}>Koridor</label>
+                          <input
+                            type="text"
+                            placeholder="Sol Koridor, Sağ Koridor..."
+                            className="form-control"
+                            value={editingLocation.corridor || ""}
+                            onChange={(e) => setEditingLocation({ ...editingLocation, corridor: e.target.value })}
+                            style={{ fontSize: "0.8rem", padding: "0.4rem" }}
+                          />
+                        </div>
+                        <div className="form-group" style={{ flex: 1, marginBottom: "0.25rem" }}>
+                          <label className="form-label" style={{ fontSize: "0.7rem", marginBottom: "0.15rem" }}>Oda / Detay</label>
+                          <input
+                            type="text"
+                            placeholder="Oda 1205, Salon A..."
+                            className="form-control"
+                            value={editingLocation.room || ""}
+                            onChange={(e) => setEditingLocation({ ...editingLocation, room: e.target.value })}
+                            style={{ fontSize: "0.8rem", padding: "0.4rem" }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="form-group" style={{ marginBottom: "0.25rem" }}>
+                        <label className="form-label" style={{ fontSize: "0.7rem", marginBottom: "0.15rem" }}>Açıklama (Tarif)</label>
+                        <input
+                          type="text"
+                          placeholder="Merkez hol yanı..."
+                          className="form-control"
+                          value={editingLocation.details || ""}
+                          onChange={(e) => setEditingLocation({ ...editingLocation, details: e.target.value || null })}
+                          style={{ fontSize: "0.8rem", padding: "0.4rem" }}
+                        />
+                      </div>
+
+                      <div className="form-group" style={{ marginBottom: "0.25rem" }}>
+                        <label className="form-label" style={{ fontSize: "0.7rem", marginBottom: "0.15rem" }}>Birim Kimliği (ID)</label>
+                        <input
+                          type="text"
+                          placeholder="Boş bırakırsanız otomatik oluşturulur"
+                          className="form-control"
+                          disabled={!!editingLocation.id}
+                          value={editingLocation.id || ""}
+                          onChange={(e) => setEditingLocation({ ...editingLocation, id: e.target.value })}
+                          style={{ fontSize: "0.8rem", padding: "0.4rem", opacity: editingLocation.id ? 0.6 : 1 }}
+                        />
+                      </div>
+
+                      <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.5rem" }}>
+                        <button 
+                          type="button" 
+                          className="btn btn-secondary" 
+                          onClick={() => setEditingLocation(null)}
+                          style={{ flex: 1, padding: "0.4rem", fontSize: "0.8rem" }}
+                        >
+                          İptal
+                        </button>
+                        <button 
+                          type="submit" 
+                          className="btn btn-primary"
+                          style={{ flex: 1, padding: "0.4rem", fontSize: "0.8rem", background: "var(--accent)", border: "none" }}
+                        >
+                          Kaydet
+                        </button>
+                      </div>
+                    </form>
+                  )}
+
+                  {editingQR && (
+                    <form onSubmit={handleSaveQR} style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                      <h4 style={{ margin: "0 0 0.25rem 0", fontSize: "0.85rem", color: "var(--accent)" }}>
+                        {editingQR.id ? "✏️ QR Kodunu Düzenle" : "➕ Yeni QR Ekle"}
+                      </h4>
+
+                      <div className="form-group" style={{ marginBottom: "0.25rem" }}>
+                        <label className="form-label" style={{ fontSize: "0.7rem", marginBottom: "0.15rem" }}>QR Kod Kimliği (ID) *</label>
+                        <input
+                          type="text"
+                          required
+                          disabled={!!editingQR.id} 
+                          placeholder="qr-birim-a02"
+                          className="form-control"
+                          value={editingQR.id || ""}
+                          onChange={(e) => setEditingQR({ ...editingQR, id: e.target.value })}
+                          style={{ fontSize: "0.8rem", padding: "0.4rem", opacity: editingQR.id ? 0.6 : 1 }}
+                        />
+                      </div>
+
+                      <div className="form-group" style={{ marginBottom: "0.25rem" }}>
+                        <label className="form-label" style={{ fontSize: "0.7rem", marginBottom: "0.15rem" }}>Açıklama / Tanım *</label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="A Blok Kat 2 Koridor QR"
+                          className="form-control"
+                          value={editingQR.name || ""}
+                          onChange={(e) => setEditingQR({ ...editingQR, name: e.target.value })}
+                          style={{ fontSize: "0.8rem", padding: "0.4rem" }}
+                        />
+                      </div>
+
+                      <div style={{ display: "flex", gap: "0.5rem" }}>
+                        <div className="form-group" style={{ flex: 1, marginBottom: "0.25rem" }}>
+                          <label className="form-label" style={{ fontSize: "0.7rem", marginBottom: "0.15rem" }}>Blok *</label>
+                          <select
+                            className="form-control"
+                            value={editingQR.block || "A"}
+                            onChange={(e) => setEditingQR({ ...editingQR, block: e.target.value })}
+                            style={{ fontSize: "0.8rem", padding: "0.4rem" }}
+                          >
+                            <option value="A">A Blok</option>
+                            <option value="B">B Blok</option>
+                            <option value="C">C Blok</option>
+                            <option value="D">D Blok</option>
+                          </select>
+                        </div>
+                        <div className="form-group" style={{ flex: 1, marginBottom: "0.25rem" }}>
+                          <label className="form-label" style={{ fontSize: "0.7rem", marginBottom: "0.15rem" }}>Kat (0-16) *</label>
+                          <input
+                            type="number"
+                            required
+                            min="0"
+                            max="16"
+                            className="form-control"
+                            value={editingQR.floor !== undefined ? editingQR.floor : ""}
+                            onChange={(e) => setEditingQR({ ...editingQR, floor: parseInt(e.target.value) || 0 })}
+                            style={{ fontSize: "0.8rem", padding: "0.4rem" }}
+                          />
+                        </div>
+                      </div>
+
+                      <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.5rem" }}>
+                        <button 
+                          type="button" 
+                          className="btn btn-secondary" 
+                          onClick={() => setEditingQR(null)}
+                          style={{ flex: 1, padding: "0.4rem", fontSize: "0.8rem" }}
+                        >
+                          İptal
+                        </button>
+                        <button 
+                          type="submit" 
+                          className="btn btn-primary"
+                          style={{ flex: 1, padding: "0.4rem", fontSize: "0.8rem", background: "var(--accent)", border: "none" }}
+                        >
+                          Kaydet
+                        </button>
+                      </div>
+                    </form>
+                  )}
+
+                  {/* List View */}
+                  {!editingLocation && !editingQR && (
+                    <>
+                      {/* Search Filter & Add Button */}
+                      <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+                        <input
+                          type="text"
+                          placeholder={adminTab === "directory" ? "Birim ara..." : "QR ara..."}
+                          className="form-control"
+                          value={adminSearchTerm}
+                          onChange={(e) => setAdminSearchTerm(e.target.value)}
+                          style={{ fontSize: "0.8rem", padding: "0.4rem", flex: 1 }}
+                        />
+                        <button
+                          onClick={() => {
+                            if (adminTab === "directory") {
+                              setEditingLocation({ block: "A", floor: 0 });
+                            } else {
+                              setEditingQR({ block: "A", floor: 0 });
+                            }
+                          }}
+                          className="btn btn-primary"
+                          style={{
+                            width: "auto",
+                            padding: "0.45rem 0.8rem",
+                            fontSize: "0.78rem",
+                            fontWeight: 700,
+                            background: "var(--accent)",
+                            border: "none",
+                            borderRadius: "8px",
+                            whiteSpace: "nowrap"
+                          }}
+                        >
+                          ➕ Ekle
+                        </button>
+                      </div>
+
+                      {/* Items Scroll List */}
+                      <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem", overflowY: "auto", maxHeight: "350px", paddingRight: "0.2rem" }}>
+                        {adminTab === "directory" ? (
+                          locations
+                            .filter(loc => 
+                              loc.name.toLowerCase().includes(adminSearchTerm.toLowerCase()) || 
+                              loc.id.toLowerCase().includes(adminSearchTerm.toLowerCase())
+                            )
+                            .map(loc => (
+                              <div key={loc.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem", background: "rgba(255,255,255,0.04)", borderRadius: "8px", border: "1px solid var(--card-border)" }}>
+                                <div style={{ display: "flex", flexDirection: "column", gap: "0.15rem", maxWidth: "70%" }}>
+                                  <strong style={{ fontSize: "0.8rem", color: "var(--foreground)" }}>{loc.name}</strong>
+                                  <span style={{ fontSize: "0.65rem", color: "var(--secondary)" }}>
+                                    {loc.block} Blok | Kat {loc.floor} {loc.room ? `| ${loc.room}` : ""} {loc.corridor ? `| ${loc.corridor}` : ""}
+                                  </span>
+                                </div>
+                                <div style={{ display: "flex", gap: "0.3rem" }}>
+                                  <button
+                                    onClick={() => setEditingLocation(loc)}
+                                    title="Düzenle"
+                                    style={{ background: "none", border: "none", color: "var(--primary)", cursor: "pointer", fontSize: "0.85rem", padding: "0.2rem" }}
+                                  >
+                                    ✏️
+                                  </button>
+                                  <button
+                                    onClick={() => handleDeleteLocation(loc.id)}
+                                    title="Sil"
+                                    style={{ background: "none", border: "none", color: "var(--danger)", cursor: "pointer", fontSize: "0.85rem", padding: "0.2rem" }}
+                                  >
+                                    🗑️
+                                  </button>
+                                </div>
+                              </div>
+                            ))
+                        ) : (
+                          qrCodes
+                            .filter(qr => 
+                              qr.name.toLowerCase().includes(adminSearchTerm.toLowerCase()) || 
+                              qr.id.toLowerCase().includes(adminSearchTerm.toLowerCase())
+                            )
+                            .map(qr => (
+                              <div key={qr.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem", background: "rgba(255,255,255,0.04)", borderRadius: "8px", border: "1px solid var(--card-border)" }}>
+                                <div style={{ display: "flex", flexDirection: "column", gap: "0.15rem", maxWidth: "70%" }}>
+                                  <strong style={{ fontSize: "0.8rem", color: "var(--foreground)" }}>{qr.name}</strong>
+                                  <span style={{ fontSize: "0.65rem", color: "var(--secondary)" }}>
+                                    ID: {qr.id} | {qr.block} Blok | Kat {qr.floor}
+                                  </span>
+                                </div>
+                                <div style={{ display: "flex", gap: "0.3rem" }}>
+                                  <button
+                                    onClick={() => setEditingQR(qr)}
+                                    title="Düzenle"
+                                    style={{ background: "none", border: "none", color: "var(--primary)", cursor: "pointer", fontSize: "0.85rem", padding: "0.2rem" }}
+                                  >
+                                    ✏️
+                                  </button>
+                                  <button
+                                    onClick={() => handleDeleteQR(qr.id)}
+                                    title="Sil"
+                                    style={{ background: "none", border: "none", color: "var(--danger)", cursor: "pointer", fontSize: "0.85rem", padding: "0.2rem" }}
+                                  >
+                                    🗑️
+                                  </button>
+                                </div>
+                              </div>
+                            ))
+                        )}
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
 

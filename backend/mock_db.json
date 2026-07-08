@@ -650,7 +650,7 @@
     },
     "it-c00": {
       "id": "it-c00",
-      "name": "Bilgi İşlem Merkezi",
+      "name": "Bilgi İşlem Merkezi Deniz Karaca",
       "block": "C",
       "floor": 0,
       "details": "Sunucu Odaları",
@@ -718,7 +718,11 @@
     }
   },
   "searches": {
-    "kardiyo-b12": 6
+    "kardiyo-b12": 7,
+    "beyin-icu-c07": 1,
+    "deri-c10": 1,
+    "it-c00": 2,
+    "kbb-a08": 4
   },
-  "total_searches": 6
+  "total_searches": 15
 }

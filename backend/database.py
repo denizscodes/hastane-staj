@@ -284,9 +284,10 @@ class Database:
         else:
             db_data = load_mock_db()
             searches = db_data.get("searches", {})
+            directory = db_data.get("directory", {})
             items = []
             for loc_id, cnt in searches.items():
-                loc = ANKARA_TIP_DIRECTORY.get(loc_id, {"name": loc_id})
+                loc = directory.get(loc_id) or ANKARA_TIP_DIRECTORY.get(loc_id, {"name": loc_id})
                 items.append({
                     "location_id": loc_id,
                     "name": loc["name"],
@@ -297,3 +298,76 @@ class Database:
                 "total_searches": db_data.get("total_searches", 0),
                 "most_searched": items[:5]
             }
+
+    @staticmethod
+    def add_or_update_location(loc: Dict[str, Any]) -> Dict[str, Any]:
+        loc_id = loc.get("id")
+        if not loc_id:
+            import re
+            name_slug = re.sub(r'[^a-zA-Z0-9-]', '', loc.get("name", "loc").lower().replace(" ", "-"))
+            loc_id = f"{name_slug}-{loc.get('block', 'A').lower()}{loc.get('floor', 0)}"
+            loc["id"] = loc_id
+        
+        if firebase_available:
+            db_client.collection("directory").document(loc_id).set(loc)
+        else:
+            db_data = load_mock_db()
+            directory = db_data.setdefault("directory", {})
+            directory[loc_id] = loc
+            save_mock_db(db_data)
+        return loc
+
+    @staticmethod
+    def delete_location(loc_id: str) -> bool:
+        if firebase_available:
+            doc_ref = db_client.collection("directory").document(loc_id)
+            if doc_ref.get().exists:
+                doc_ref.delete()
+                # Also delete from stats
+                db_client.collection("stats").document(loc_id).delete()
+                return True
+            return False
+        else:
+            db_data = load_mock_db()
+            directory = db_data.get("directory", {})
+            if loc_id in directory:
+                del directory[loc_id]
+                searches = db_data.get("searches", {})
+                if loc_id in searches:
+                    del searches[loc_id]
+                save_mock_db(db_data)
+                return True
+            return False
+
+    @staticmethod
+    def add_or_update_qr_code(qr: Dict[str, Any]) -> Dict[str, Any]:
+        qr_id = qr.get("id")
+        if not qr_id:
+            qr_id = f"qr-{qr.get('block', 'A').lower()}-{qr.get('floor', 0)}"
+            qr["id"] = qr_id
+            
+        if firebase_available:
+            db_client.collection("qr_codes").document(qr_id).set(qr)
+        else:
+            db_data = load_mock_db()
+            qr_codes = db_data.setdefault("qr_codes", {})
+            qr_codes[qr_id] = qr
+            save_mock_db(db_data)
+        return qr
+
+    @staticmethod
+    def delete_qr_code(qr_id: str) -> bool:
+        if firebase_available:
+            doc_ref = db_client.collection("qr_codes").document(qr_id)
+            if doc_ref.get().exists:
+                doc_ref.delete()
+                return True
+            return False
+        else:
+            db_data = load_mock_db()
+            qr_codes = db_data.get("qr_codes", {})
+            if qr_id in qr_codes:
+                del qr_codes[qr_id]
+                save_mock_db(db_data)
+                return True
+            return False

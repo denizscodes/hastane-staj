@@ -7,6 +7,8 @@ class Location(BaseModel):
     block: str  # A, B, C, D
     floor: int  # 0 to 16
     details: Optional[str] = None
+    room: Optional[str] = None
+    corridor: Optional[str] = None
 
 class QRNode(BaseModel):
     id: str
